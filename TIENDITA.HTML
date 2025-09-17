@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casilleros Productos - Tienda Online</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #f39c12;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .price-tag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .btn-buy {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="fas fa-box-open"></i> Casilleros Productos</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Ofertas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i> Carrito (0)</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 mb-4">Almacena tus productos con seguridad</h1>
+        <p class="lead mb-5">Casilleros personalizados para todo tipo de mercancía con precios accesibles</p>
+        <button class="btn btn-light btn-lg px-4">Ver Ofertas <i class="fas fa-arrow-right"></i></button>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Nuestros Productos</h2>
+        <div class="row">
+            <!-- Producto 1 -->
+            <div class="col-md-4">
+                <div class="card product-card h-100">
+                    <img src="https://picsum.photos/seed/casillero1/400/200.jpg" class="card-img-top product-image" alt="Casillero Pequeño">
+                    <div class="card-body">
+                        <h5 class="card-title">Casillero Pequeño</h5>
+                        <p class="card-text">Ideal para documentos personales y accesorios pequeños.</p>
+                        <span class="price-tag">$29.99</span>
+                        <div class="mt-3">
+                            <button class="btn btn-buy text-white" onclick="addToCart('Casillero Pequeño', 29.99)">
+                                <i class="fas fa-shopping-cart me-2"></i>Agregar al carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Producto 2 -->
+            <div class="col-md-4">
+                <div class="card product-card h-100">
+                    <img src="https://picsum.photos/seed/casillero2/400/200.jpg" class="card-img-top product-image" alt="Casillero Mediano">
+                    <div class="card-body">
+                        <h5 class="card-title">Casillero Mediano</h5>
+                        <p class="card-text">Perfecto para herramientas, libros y equipos electrónicos.</p>
+                        <span class="price-tag">$49.99</span>
+                        <div class="mt-3">
+                            <button class="btn btn-buy text-white" onclick="addToCart('Casillero Mediano', 49.99)">
+                                <i class="fas fa-shopping-cart me-2"></i>Agregar al carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Producto 3 -->
+            <div class="col-md-4">
+                <div class="card product-card h-100">
+                    <img src="https://picsum.photos/seed/casillero3/400/200.jpg" class="card-img-top product-image" alt="Casillero Grande">
+                    <div class="card-body">
+                        <h5 class="card-title">Casillero Grande</h5>
+                        <p class="card-text">Espacio amplio para almacenar maletas, equipo deportivo y más.</p>
+                        <span class="price-tag">$79.99</span>
+                        <div class="mt-3">
+                            <button class="btn btn-buy text-white" onclick="addToCart('Casillero Grande', 79.99)">
+                                <i class="fas fa-shopping-cart me-2"></i>Agregar al carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">¿Por qué elegirnos?</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h4>Seguridad</h4>
+                <p>Sistemas de cierre robustos y materiales resistentes.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h4>Diseño Personalizable</h4>
+                <p>Colores y tamaños adaptados a tus necesidades.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                <h4>Envío Gratis</h4>
+                <p>Entrega rápida y segura a toda la República Mexicana.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h4><i class="fas fa-map-marker-alt"></i> Dirección</h4>
+                <p>Calle Falsa 123, Ciudad de México</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h4><i class="fas fa-phone"></i> Contacto</h4>
+                <p>Teléfono: (55) 1234-5678</p>
+                <p>Email: info@casillerosproductos.com</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h4><i class="fas fa-clock"></i> Horario</h4>
+                <p>Lunes a Viernes: 9am - 6pm</p>
+                <p>Sábado: 10am - 2pm</p>
+            </div>
+        </div>
+        <hr class="bg-white">
+        <div class="text-center">
+            <p>&copy; 2023 Casilleros Productos. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Función para agregar productos al carrito
+    let cart = [];
+    
+    function addToCart(productName, price) {
+        const item = { name: productName, price: price };
+        cart.push(item);
+        updateCartCount();
+        showNotification(`${productName} agregado al carrito!`);
+    }
+    
+    function updateCartCount() {
+        const cartLink = document.querySelector('.nav-link i.fa-shopping-cart');
+        if(cartLink) {
+            cartLink.textContent = ` Carrito (${cart.length})`;
+        }
+    }
+    
+    function showNotification(message) {
+        // Crear notificación temporal
+        const notification = document.createElement('div');
+        notification.className = 'position-fixed top-0 end-0 p-3';
+        notification.style.zIndex = '1050';
+        notification.innerHTML = `
+            <div class="toast show" role="alert">
+                <div class="toast-header">
+                    <strong class="me-auto">Carrito</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">${message}</div>
+            </div>
+        `;
+        document.body.appendChild(notification);
+        
+        // Remover notificación después de 3 segundos
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
